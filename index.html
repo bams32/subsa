@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AfriConnect - Logement étudiant simple et sûr</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            min-height: 100vh;
+        }
+
+        .mobile-container {
+            max-width: 400px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            padding: 40px 30px 30px;
+            background: white;
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .logo-icon {
+            background: #74b9ff;
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 24px;
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2d3436;
+        }
+
+        .tagline {
+            color: #636e72;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .search-section {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 25px;
+            padding: 0 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #74b9ff;
+            color: white;
+            border: 2px solid #74b9ff;
+        }
+
+        .btn-secondary {
+            background: #fd79a8;
+            color: white;
+            border: 2px solid #fd79a8;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 50px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-bar:focus {
+            border-color: #74b9ff;
+        }
+
+        .dropdown {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 50px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .hero-image {
+            margin: 0 30px 25px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #74b9ff, #0984e3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .verified-badge {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: #00b894;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .categories {
+            padding: 0 30px 30px;
+        }
+
+        .categories h2 {
+            color: #2d3436;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .category-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            background: #e3f2fd;
+            border-color: #74b9ff;
+            transform: translateY(-2px);
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 10px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+
+        .studios-icon {
+            background: #74b9ff;
+        }
+
+        .colocation-icon {
+            background: #fd79a8;
+        }
+
+        .category-title {
+            color: #2d3436;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .category-subtitle {
+            color: #636e72;
+            font-size: 12px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 350px;
+            width: 90%;
+        }
+
+        .modal h3 {
+            margin-bottom: 15px;
+            color: #2d3436;
+        }
+
+        .modal p {
+            color: #636e72;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-close {
+            background: #ddd;
+            color: #333;
+        }
+
+        .language-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 5px;
+            z-index: 100;
+        }
+
+        .lang-btn {
+            padding: 8px 12px;
+            border: 2px solid #74b9ff;
+            background: transparent;
+            color: #74b9ff;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: #74b9ff;
+            color: white;
+        }
+
+        .lang-btn:hover {
+            background: #74b9ff;
+            color: white;
+        }
+
+        .premium-badge {
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-left: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .premium-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            margin: 0 30px 25px;
+            padding: 20px;
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(240, 147, 251, 0.3);
+        }
+
+        .premium-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .premium-subtitle {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .premium-btn {
+            background: white;
+            color: #f5576c;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .premium-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover {
+            border-color: #74b9ff;
+            background: #e3f2fd;
+        }
+
+        .payment-method.selected {
+            border-color: #74b9ff;
+            background: #e3f2fd;
+        }
+
+        .payment-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .payment-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #2d3436;
+        }
+
+        .price-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .price-card:hover {
+            border-color: #74b9ff;
+            background: #e3f2fd;
+        }
+
+        .price-card.selected {
+            border-color: #74b9ff;
+            background: #e3f2fd;
+        }
+
+        .price-amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2d3436;
+        }
+
+        .price-period {
+            color: #636e72;
+            font-size: 12px;
+        }
+
+        .price-features {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .price-features li {
+            font-size: 12px;
+            color: #636e72;
+            margin-bottom: 5px;
+        }
+
+        .price-features li:before {
+            content: "✓ ";
+            color: #00b894;
+            font-weight: bold;
+        }
+
+        .footer-links {
+            padding: 20px 30px;
+            border-top: 1px solid #e9ecef;
+            text-align: center;
+        }
+
+        .footer-link {
+            color: #74b9ff;
+            text-decoration: none;
+            font-size: 12px;
+            margin: 0 10px;
+            cursor: pointer;
+        }
+
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Menu de navigation fixe en bas */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-top: 1px solid #e9ecef;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            z-index: 1001;
+            padding: 10px 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #636e72;
+            min-width: 50px;
+        }
+
+        .nav-item:hover {
+            background: #f8f9fa;
+            color: #74b9ff;
+            transform: translateY(-2px);
+        }
+
+        .nav-item.active {
+            color: #74b9ff;
+            background: #e3f2fd;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -2px;
+            right: 8px;
+            background: #e84393;
+            color: white;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Ajuster le padding du container pour le menu fixe */
+        .mobile-container {
+            margin-bottom: 80px;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Language Selector -->
+        <div class="language-selector">
+            <button class="lang-btn active" onclick="changeLanguage('fr')" id="fr-btn">FR</button>
+            <button class="lang-btn" onclick="changeLanguage('en')" id="en-btn">EN</button>
+        </div>
+
+        <!-- Header -->
+        <!-- <div class="header">
+            <div class="logo">
+                <div class="logo-icon">🏠</div>
+                <div class="logo-text">AfriConnect</div>
+            </div>
+            <div class="tagline">Logement étudiant simple et sûr</div>
+        </div> -->
+
+        <!-- Remplace l'ancien logo dans .mobile-container par ce bloc, à placer en haut du contenu principal : -->
+        <div style="text-align:center; margin: 30px 0 20px 0;">
+            <img src="images/Logo.png" alt="Logo SUBSA" style="width:140px; max-width:80vw; display:block; margin:0 auto 10px auto; filter: drop-shadow(0 2px 8px #74b9ff66);">
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section" style="display: flex; gap: 10px; justify-content: center; margin-bottom: 25px;">
+            <button class="btn btn-primary" onclick="showHousingList()" style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 20px;">🏠</span>
+                <span>Logements</span>
+            </button>
+            <button class="btn btn-secondary" onclick="showJobList()" style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 20px;">💼</span>
+                <span>Travail</span>
+            </button>
+        </div>
+
+        <!-- Hero Image -->
+        <div class="hero-image">
+            <div class="hero-img">
+                👨‍🎓👩‍🎓👨‍🎓 Étudiants Heureux
+                <div class="verified-badge">
+                    ✓ Annonces vérifiées
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="categories">
+            <h2>Logement</h2>
+            <p style="color: #636e72; margin-bottom: 15px; font-size: 14px;">Location & Colocation</p>
+            
+            <div class="category-grid">
+                <div class="category-card" onclick="openModal('studios')">
+                    <div class="category-icon studios-icon">📚</div>
+                    <div class="category-title">Studios</div>
+                    <div class="category-subtitle">Logements individuels</div>
+                </div>
+                
+                <div class="category-card" onclick="openModal('colocation')">
+                    <div class="category-icon colocation-icon">👥</div>
+                    <div class="category-title">Colocation</div>
+                    <div class="category-subtitle">Logements partagés</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Links -->
+        <div class="footer-links">
+            <a class="footer-link" onclick="openModal('terms')">Conditions d'utilisation</a>
+            <a class="footer-link" onclick="openModal('privacy')">Politique de confidentialité</a>
+            <a class="footer-link" onclick="openModal('support')">Support</a>
+        </div>
+    </div>
+
+    <!-- Menu de navigation fixe en bas -->
+    <div class="bottom-nav">
+        <div class="nav-menu">
+            <a href="#" class="nav-item active" onclick="setActiveNav(this, 'home')">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Accueil</div>
+            </a>
+            <a href="#" class="nav-item" onclick="showHousingList(); setActiveNav(this, 'housing')">
+                <div class="nav-icon">🏢</div>
+                <div class="nav-label">Maison</div>
+            </a>
+            <a href="#" class="nav-item" onclick="showJobList(); setActiveNav(this, 'job')">
+                <div class="nav-icon">💼</div>
+                <div class="nav-label">Travail</div>
+            </a>
+            <a href="#" class="nav-item" onclick="alert('Fonction Publier à venir'); setActiveNav(this, 'publish')">
+                <div class="nav-icon">➕</div>
+                <div class="nav-label">Publier</div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="find-housing" class="modal">
+        <div class="modal-content">
+            <h3>🏠 Trouver un logement</h3>
+            <p>Découvrez des milliers de logements étudiants vérifiés dans toute l'Afrique. Filtrez par prix, localisation et commodités.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="simulateSearch()">Commencer la recherche</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="find-job" class="modal">
+        <div class="modal-content">
+            <h3>💼 Trouver un travail</h3>
+            <p>Découvrez des offres d'emploi adaptées aux étudiants et jeunes actifs : ménage, garde d'enfants, restauration, services, etc.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="alert('Redirection vers les offres d\'emploi...')">Voir les offres</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="become-provider" class="modal">
+        <div class="modal-content">
+            <h3>🏡 Devenir prestataire</h3>
+            <p>Louez votre logement à des étudiants en toute sécurité. Gestion simplifiée, paiements sécurisés et support client dédié.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="simulateProvider()">Publier une annonce</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="studios" class="modal">
+        <div class="modal-content">
+            <h3>📚 Studios disponibles</h3>
+            <p>Studios meublés de 20-35m² parfaits pour les étudiants. Prix moyen : 3000-5000 MAD/mois.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="simulateSearch()">Voir les studios</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="colocation" class="modal">
+        <div class="modal-content">
+            <h3>👥 Colocations disponibles</h3>
+            <p>Chambres en colocation avec étudiants. Espaces partagés, ambiance conviviale. Prix : 2000-3500 MAD/mois.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="simulateSearch()">Voir les colocations</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="search-results" class="modal">
+        <div class="modal-content">
+            <h3>🔍 Résultats de recherche</h3>
+            <p><strong>Ville sélectionnée:</strong> <span id="selectedCity">Toutes les villes</span></p>
+            <p><strong>Recherche:</strong> <span id="searchTerm">Tous les logements</span></p>
+            <p>42 logements trouvés dans votre zone de recherche !</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="alert('Redirection vers la liste des logements...')">Voir les résultats</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium Modal -->
+    <div id="premium" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>🚀 Bientôt disponible</h3>
+            <p>La version Premium d'AfriConnect arrive prochainement avec des fonctionnalités exclusives pour les étudiants africains.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div id="terms" class="modal">
+        <div class="modal-content" style="max-height: 70vh; overflow-y: auto;">
+            <h3>📋 Conditions d'utilisation</h3>
+            <div style="text-align: left; font-size: 12px; line-height: 1.4;">
+                <h4>1. ACCEPTATION DES CONDITIONS</h4>
+                <p>En utilisant AfriConnect, vous acceptez les présentes conditions d'utilisation.</p>
+                
+                <h4>2. DESCRIPTION DU SERVICE</h4>
+                <p>AfriConnect est une plateforme de mise en relation entre étudiants et propriétaires de logements en Afrique.</p>
+                
+                <h4>3. RESPONSABILITÉS DES UTILISATEURS</h4>
+                <p>• Fournir des informations exactes et à jour<br>
+                • Respecter les autres utilisateurs<br>
+                • Ne pas publier de contenu illégal ou offensant<br>
+                • Payer les loyers convenus dans les délais</p>
+                
+                <h4>4. POLITIQUE DE PAIEMENT</h4>
+                <p>• Les paiements sont sécurisés via nos partenaires locaux<br>
+                • Remboursement possible sous 48h en cas d'annulation<br>
+                • Frais de service : 3% du montant de la transaction</p>
+                
+                <h4>5. PROTECTION DES DONNÉES</h4>
+                <p>Vos données sont protégées conformément aux lois africaines sur la vie privée.</p>
+                
+                <h4>6. RÉSOLUTION DES CONFLITS</h4>
+                <p>En cas de litige, nous proposons une médiation gratuite avant tout recours judiciaire.</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div id="privacy" class="modal">
+        <div class="modal-content" style="max-height: 70vh; overflow-y: auto;">
+            <h3>🔒 Politique de confidentialité</h3>
+            <div style="text-align: left; font-size: 12px; line-height: 1.4;">
+                <h4>COLLECTE DES DONNÉES</h4>
+                <p>Nous collectons uniquement les données nécessaires au service :</p>
+                <p>• Informations de profil (nom, email, téléphone)<br>
+                • Préférences de logement<br>
+                • Historique des recherches<br>
+                • Données de paiement (cryptées)</p>
+                
+                <h4>UTILISATION DES DONNÉES</h4>
+                <p>Vos données servent à :</p>
+                <p>• Améliorer nos recommandations<br>
+                • Faciliter la communication avec les propriétaires<br>
+                • Assurer la sécurité de la plateforme<br>
+                • Traiter les paiements</p>
+                
+                <h4>PARTAGE DES DONNÉES</h4>
+                <p>Nous ne vendons jamais vos données personnelles. Partage limité à :</p>
+                <p>• Propriétaires (informations de contact uniquement)<br>
+                • Partenaires de paiement (données cryptées)<br>
+                • Autorités légales (si requis par la loi)</p>
+                
+                <h4>VOS DROITS</h4>
+                <p>• Accès à vos données personnelles<br>
+                • Modification de vos informations<br>
+                • Suppression de votre compte<br>
+                • Opposition au traitement</p>
+                
+                <h4>SÉCURITÉ</h4>
+                <p>Chiffrement SSL, authentification à deux facteurs, audits de sécurité réguliers.</p>
+                
+                <h4>CONTACT</h4>
+                <p>Questions ? privacy@africonnect.com</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support Modal -->
+    <div id="support" class="modal">
+        <div class="modal-content">
+            <h3>🆘 Centre d'aide</h3>
+            <div style="text-align: left; font-size: 14px;">
+                <h4 style="color: #74b9ff; margin-bottom: 10px;">📞 CONTACTS D'URGENCE</h4>
+                <p>• WhatsApp : +221 XX XXX XXXX<br>
+                • Email : support@africonnect.com<br>
+                • Telegram : @AfriConnectSupport</p>
+                
+                <h4 style="color: #74b9ff; margin: 15px 0 10px;">⏰ HORAIRES</h4>
+                <p>• Premium : 24h/7j<br>
+                • Standard : 8h-20h (Lun-Sam)</p>
+                
+                <h4 style="color: #74b9ff; margin: 15px 0 10px;">💬 LANGUES</h4>
+                <p>Français, Anglais, Wolof, Arabe, Swahili</p>
+                
+                <h4 style="color: #74b9ff; margin: 15px 0 10px;">🚨 URGENCES</h4>
+                <p>Problème de logement, sécurité, paiement bloqué : réponse < 1h</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="alert('Ouverture WhatsApp...')">Contacter maintenant</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div id="favorites" class="modal">
+        <div class="modal-content">
+            <h3>❤️ Mes Favoris</h3>
+            <p>Vous avez <strong>3 logements</strong> sauvegardés dans vos favoris.</p>
+            <div style="text-align: left; font-size: 14px; margin: 15px 0;">
+                <div style="border: 1px solid #e9ecef; border-radius: 10px; padding: 10px; margin-bottom: 10px;">
+                    <strong>Studio Casablanca</strong><br>
+                    <span style="color: #636e72;">3500 MAD/mois • 25m²</span>
+                </div>
+                <div style="border: 1px solid #e9ecef; border-radius: 10px; padding: 10px; margin-bottom: 10px;">
+                    <strong>Colocation Rabat</strong><br>
+                    <span style="color: #636e72;">2800 MAD/mois • Chambre privée</span>
+                </div>
+                <div style="border: 1px solid #e9ecef; border-radius: 10px; padding: 10px;">
+                    <strong>Appartement Marrakech</strong><br>
+                    <span style="color: #636e72;">4200 MAD/mois • 2 pièces</span>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="alert('Consultation des favoris détaillés...')">Voir tous</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Messages Modal -->
+    <div id="messages" class="modal">
+        <div class="modal-content">
+            <h3>💬 Messages</h3>
+            <p>Vous avez <strong>2 nouveaux messages</strong> de propriétaires.</p>
+            <div style="text-align: left; font-size: 14px; margin: 15px 0;">
+                <div style="border: 1px solid #e9ecef; border-radius: 10px; padding: 10px; margin-bottom: 10px; background: #e3f2fd;">
+                    <strong>🔵 Ahmed - Propriétaire</strong><br>
+                    <span style="color: #636e72;">"Bonjour, votre dossier pour le studio a été accepté..."</span><br>
+                    <small style="color: #74b9ff;">Il y a 2h</small>
+                </div>
+                <div style="border: 1px solid #e9ecef; border-radius: 10px; padding: 10px; background: #e3f2fd;">
+                    <strong>🔵 Fatima - Propriétaire</strong><br>
+                    <span style="color: #636e72;">"Nous pouvons organiser une visite demain..."</span><br>
+                    <small style="color: #74b9ff;">Il y a 1 jour</small>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="alert('Ouverture de la messagerie complète...')">Ouvrir messagerie</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profile" class="modal">
+        <div class="modal-content">
+            <h3>👤 Mon Profil</h3>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div style="width: 60px; height: 60px; background: #74b9ff; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white;">👨‍🎓</div>
+                <strong>Étudiant AfriConnect</strong><br>
+                <span style="color: #636e72; font-size: 12px;">Membre depuis mars 2024</span>
+            </div>
+            <div style="text-align: left; font-size: 14px;">
+                <p style="margin-bottom: 10px;">📧 Email vérifié ✓</p>
+                <p style="margin-bottom: 10px;">📱 Téléphone vérifié ✓</p>
+                <p style="margin-bottom: 10px;">🎓 Statut étudiant vérifié ✓</p>
+                <p style="margin-bottom: 15px;">⭐ Note: 4.8/5 (12 avis)</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="alert('Modification du profil...')">Modifier profil</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sections pour les listes de logements et d'emplois -->
+    <div id="housing-list-section" style="display:none; padding:30px;">
+        <h2>Liste des logements</h2>
+        <ul>
+            <li><strong>Studio Casablanca</strong> - 3500 MAD<br><span style="color:#636e72;font-size:13px;">25m² • Meublé • Wifi</span></li>
+            <li><strong>Colocation Rabat</strong> - 2800 MAD<br><span style="color:#636e72;font-size:13px;">Chambre privée • 3 colocataires</span></li>
+            <li><strong>Appartement Marrakech</strong> - 4200 MAD<br><span style="color:#636e72;font-size:13px;">2 pièces • Balcon • Clim</span></li>
+        </ul>
+        <button class="btn btn-close" onclick="hideLists()">Retour</button>
+    </div>
+
+    <div id="job-list-section" style="display:none; padding:30px;">
+        <h2>Liste des emplois</h2>
+        <ul>
+            <li><strong>Ménage</strong> - Casablanca<br><span style="color:#636e72;font-size:13px;">Temps partiel • 2500 MAD/mois</span></li>
+            <li><strong>Garde d'enfants</strong> - Rabat<br><span style="color:#636e72;font-size:13px;">Après-midi • 2000 MAD/mois</span></li>
+            <li><strong>Serveur</strong> - Marrakech<br><span style="color:#636e72;font-size:13px;">Restaurant • 3000 MAD/mois</span></li>
+        </ul>
+        <button class="btn btn-close" onclick="hideLists()">Retour</button>
+    </div>
+
+    <script>
+        let currentModal = null;
+
+        function openModal(modalId) {
+            closeModal();
+            currentModal = document.getElementById(modalId);
+            currentModal.style.display = 'block';
+        }
+
+        function closeModal() {
+            if (currentModal) {
+                currentModal.style.display = 'none';
+                currentModal = null;
+            }
+        }
+
+        function simulateSearch() {
+            const searchTerm = document.getElementById('searchInput').value || 'Tous les logements';
+            const selectedCity = document.getElementById('citySelect').value;
+            
+            document.getElementById('searchTerm').textContent = searchTerm;
+            document.getElementById('selectedCity').textContent = selectedCity;
+            
+            openModal('search-results');
+        }
+
+        function simulateProvider() {
+            alert('Redirection vers le formulaire de publication d\'annonce...\n\nÉtapes suivantes:\n1. Créer un compte propriétaire\n2. Ajouter photos et description\n3. Définir le prix et conditions\n4. Validation par notre équipe');
+        }
+
+        // Affiche la liste des logements
+        function showHousingList() {
+            document.querySelector('.mobile-container').style.display = 'none';
+            document.getElementById('housing-list-section').style.display = 'block';
+            document.getElementById('job-list-section').style.display = 'none';
+        }
+
+        // Affiche la liste des emplois
+        function showJobList() {
+            document.querySelector('.mobile-container').style.display = 'none';
+            document.getElementById('housing-list-section').style.display = 'none';
+            document.getElementById('job-list-section').style.display = 'block';
+        }
+
+        // Retour à l'accueil
+        function hideLists() {
+            document.querySelector('.mobile-container').style.display = 'block';
+            document.getElementById('housing-list-section').style.display = 'none';
+            document.getElementById('job-list-section').style.display = 'none';
+        }
+
+        // Fermer modal en cliquant à l'extérieur
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                closeModal();
+            }
+        }
+
+        // Animation d'entrée
+        window.addEventListener('load', () => {
+            document.querySelector('.mobile-container').style.animation = 'slideInUp 0.6s ease-out';
+        });
+
+        // Recherche en temps réel
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            if (e.target.value.length > 2) {
+                // Simulation de suggestions de recherche
+                console.log('Recherche pour:', e.target.value);
+            }
+        });
+
+        // Système de traduction
+        const translations = {
+            fr: {
+                tagline: "Logement étudiant simple et sûr",
+                findHousing: "Trouver un logement",
+                becomeProvider: "Devenir prestataire",
+                searchPlaceholder: "Rechercher sur AfriConnect...",
+                allCities: "Toutes les villes",
+                verifiedAds: "✓ Annonces vérifiées",
+                housing: "Logement",
+                locationColocation: "Location & Colocation",
+                studios: "Studios",
+                individualHousing: "Logements individuels",
+                colocation: "Colocation",
+                sharedHousing: "Logements partagés",
+                findHousingTitle: "🏠 Trouver un logement",
+                findHousingDesc: "Découvrez des milliers de logements étudiants vérifiés dans toute l'Afrique. Filtrez par prix, localisation et commodités.",
+                startSearch: "Commencer la recherche",
+                close: "Fermer",
+                becomeProviderTitle: "🏡 Devenir prestataire",
+                becomeProviderDesc: "Louez votre logement à des étudiants en toute sécurité. Gestion simplifiée, paiements sécurisés et support client dédié.",
+                publishAd: "Publier une annonce",
+                studiosAvailable: "📚 Studios disponibles",
+                studiosDesc: "Studios meublés de 20-35m² parfaits pour les étudiants. Prix moyen : 3000-5000 MAD/mois.",
+                viewStudios: "Voir les studios",
+                colocationAvailable: "👥 Colocations disponibles",
+                colocationDesc: "Chambres en colocation avec étudiants. Espaces partagés, ambiance conviviale. Prix : 2000-3500 MAD/mois.",
+                viewColocation: "Voir les colocations",
+                searchResults: "🔍 Résultats de recherche",
+                selectedCity: "Ville sélectionnée:",
+                searchTerm: "Recherche:",
+                allHousing: "Tous les logements",
+                resultsFound: "42 logements trouvés dans votre zone de recherche !",
+                viewResults: "Voir les résultats",
+                premiumTitle: "🌟 Découvrez Premium",
+                premiumSubtitle: "Accès prioritaire • Support 24/7 • Logements exclusifs",
+                tryPremium: "Essayer Premium",
+                terms: "Conditions d'utilisation",
+                privacy: "Politique de confidentialité",
+                support: "Support"
+            },
+            en: {
+                tagline: "Simple and safe student housing",
+                findHousing: "Find housing",
+                becomeProvider: "Become provider",
+                searchPlaceholder: "Search on AfriConnect...",
+                allCities: "All cities",
+                verifiedAds: "✓ Verified listings",
+                housing: "Housing",
+                locationColocation: "Rental & Room sharing",
+                studios: "Studios",
+                individualHousing: "Individual housing",
+                colocation: "Room sharing",
+                sharedHousing: "Shared housing",
+                findHousingTitle: "🏠 Find housing",
+                findHousingDesc: "Discover thousands of verified student accommodations across Africa. Filter by price, location and amenities.",
+                startSearch: "Start search",
+                close: "Close",
+                becomeProviderTitle: "🏡 Become provider",
+                becomeProviderDesc: "Rent your property to students safely. Simplified management, secure payments and dedicated customer support.",
+                publishAd: "Publish listing",
+                studiosAvailable: "📚 Studios available",
+                studiosDesc: "Furnished studios 20-35m² perfect for students. Average price: 3000-5000 MAD/month.",
+                viewStudios: "View studios",
+                colocationAvailable: "👥 Room sharing available",
+                colocationDesc: "Shared rooms with students. Common areas, friendly atmosphere. Price: 2000-3500 MAD/month.",
+                viewColocation: "View room sharing",
+                searchResults: "🔍 Search results",
+                selectedCity: "Selected city:",
+                searchTerm: "Search:",
+                allHousing: "All housing",
+                resultsFound: "42 accommodations found in your search area!",
+                viewResults: "View results",
+                premiumTitle: "🌟 Discover Premium",
+                premiumSubtitle: "Priority access • 24/7 Support • Exclusive properties",
+                tryPremium: "Try Premium",
+                terms: "Terms of use",
+                privacy: "Privacy policy",
+                support: "Support"
+            }
+        };
+
+        let currentLang = 'fr';
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // Update active button
+            document.getElementById('fr-btn').classList.toggle('active', lang === 'fr');
+            document.getElementById('en-btn').classList.toggle('active', lang === 'en');
+            
+            // Update all text elements
+            const t = translations[lang];
+            
+            // Header
+            document.querySelector('.tagline').textContent = t.tagline;
+            
+            // Main buttons
+            document.querySelector('.btn-primary').textContent = t.findHousing;
+            document.querySelector('.btn-secondary').textContent = t.becomeProvider;
+            
+            // Search
+            document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+            document.getElementById('citySelect').options[0].textContent = t.allCities;
+            
+            // Verified badge
+            document.querySelector('.verified-badge').textContent = t.verifiedAds;
+            
+            // Categories section
+            document.querySelector('.categories h2').textContent = t.housing;
+            document.querySelector('.categories p').textContent = t.locationColocation;
+            
+            // Category cards
+            const categoryCards = document.querySelectorAll('.category-card');
+            categoryCards[0].querySelector('.category-title').textContent = t.studios;
+            categoryCards[0].querySelector('.category-subtitle').textContent = t.individualHousing;
+            categoryCards[1].querySelector('.category-title').textContent = t.colocation;
+            categoryCards[1].querySelector('.category-subtitle').textContent = t.sharedHousing;
+            
+            // Modals
+            updateModalContent('find-housing', t.findHousingTitle, t.findHousingDesc, t.startSearch, t.close);
+            updateModalContent('become-provider', t.becomeProviderTitle, t.becomeProviderDesc, t.publishAd, t.close);
+            updateModalContent('studios', t.studiosAvailable, t.studiosDesc, t.viewStudios, t.close);
+            updateModalContent('colocation', t.colocationAvailable, t.colocationDesc, t.viewColocation, t.close);
+            
+            // Search results modal
+            const searchModal = document.getElementById('search-results');
+            searchModal.querySelector('h3').textContent = t.searchResults;
+            searchModal.querySelector('p:nth-child(2)').innerHTML = `<strong>${t.selectedCity}</strong> <span id="selectedCity">${t.allCities}</span>`;
+            searchModal.querySelector('p:nth-child(3)').innerHTML = `<strong>${t.searchTerm}</strong> <span id="searchTerm">${t.allHousing}</span>`;
+            searchModal.querySelector('p:nth-child(4)').textContent = t.resultsFound;
+            searchModal.querySelector('.btn-primary').textContent = t.viewResults;
+            searchModal.querySelector('.btn-close').textContent = t.close;
+            
+            // Footer links
+            const footerLinks = document.querySelectorAll('.footer-link');
+            footerLinks[0].textContent = t.terms;
+            footerLinks[1].textContent = t.privacy;
+            footerLinks[2].textContent = t.support;
+            
+            // Update bottom navigation
+            updateBottomNav(lang);
+        }
+
+        function updateModalContent(modalId, title, description, primaryBtn, closeBtn) {
+            const modal = document.getElementById(modalId);
+            modal.querySelector('h3').textContent = title;
+            modal.querySelector('p').textContent = description;
+            modal.querySelector('.btn-primary, .btn-secondary').textContent = primaryBtn;
+            modal.querySelector('.btn-close').textContent = closeBtn;
+        }
+
+        // Premium functions (simplified for future use)
+        function selectPlan(plan) {
+            console.log('Plan sélectionné:', plan);
+        }
+
+        function selectPayment(method) {
+            console.log('Paiement sélectionné:', method);
+        }
+
+        function processPremiumPayment() {
+            alert('Fonction Premium disponible prochainement !');
+        }
+
+        // Fonction pour gérer la navigation
+        function setActiveNav(element, section) {
+            // Retirer la classe active de tous les éléments
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Ajouter la classe active à l'élément cliqué
+            element.classList.add('active');
+            
+            // Actions selon la section
+            switch(section) {
+                case 'home':
+                    // Déjà sur l'accueil
+                    break;
+                case 'search':
+                    simulateSearch();
+                    break;
+                case 'favorites':
+                    openModal('favorites');
+                    break;
+                case 'messages':
+                    openModal('messages');
+                    break;
+                case 'profile':
+                    openModal('profile');
+                    break;
+            }
+        }
+
+        // Mise à jour des traductions pour le menu
+        const menuTranslations = {
+            fr: {
+                home: "Accueil",
+                search: "Recherche",
+                favorites: "Favoris",
+                messages: "Messages",
+                profile: "Profil"
+            },
+            en: {
+                home: "Home",
+                search: "Search",
+                favorites: "Favorites", 
+                messages: "Messages",
+                profile: "Profile"
+            }
+        };
+
+        // Fonction pour mettre à jour le menu selon la langue
+        function updateBottomNav(lang) {
+            const labels = document.querySelectorAll('.nav-label');
+            const t = menuTranslations[lang];
+            
+            labels[0].textContent = t.home;
+            labels[1].textContent = t.search;
+            labels[2].textContent = t.favorites;
+            labels[3].textContent = t.messages;
+            labels[4].textContent = t.profile;
+        }
+    </script>
+
+    <style>
+        @keyframes slideInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</body>
+</html>
